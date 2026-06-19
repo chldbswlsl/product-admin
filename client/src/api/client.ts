@@ -8,10 +8,13 @@ export const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-// TODO(미완성): axios 에러 종류별 분기(서버메시지 / 상태코드 / 타임아웃 / 네트워크 끊김) 구현 필요
 export function getErrorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   return '알 수 없는 오류가 발생했습니다.';
+  // ⚠️ 미완성: 아직 기본 메시지만 반환한다.
+  //    원래는 axios 에러를 종류별로 구분해 메시지를 만들어야 한다.
+  //    (1) axios.isAxiosError 확인 → (2) 서버가 보낸 message 우선
+  //    → (3) 상태코드 → (4) 타임아웃 → (5) 네트워크 끊김 순으로 분기 예정.
 }
 
 export function getFieldErrors(error: unknown): Record<string, string> {
